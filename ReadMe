@@ -1,0 +1,83 @@
+# Shopkeep AI
+
+Focusing on small-scale retailers like local pharmacies, neighborhood grocery stores, and "mom-and-pop" marts. These businesses suffer the most from "invisible losses" i.e stock expiring on shelves, sudden price hikes from local distributors, or losing customers to larger chains because a single "hero product" is out of stock.
+
+### **The Core Concept: "The Autonomous Digital Manager"**
+Small shop owners are often the cashier, the stocker, and the accountant simultaneously. **ShopKeep AI** acts as a multi-agent team that sits on top of their Point of Sale (POS) and local distributor apps to automate inventory health and price competitiveness.
+
+### **The Multi-Agent Team (Orchestration)**
+#### **1. The Inventory Sentry (The "Eyes")**
+- **Role:** Monitors the "vitals" of the shop.
+- **MCP Integration:** Connects to the shop’s POS system (e.g., a local SQL database or a cloud POS like Shopify/Square) via an **MCP Server**.
+- **Agentic Task:** * **For Pharmacies:** Detects batches of medicine approaching expiry dates.
+    - **For Groceries:** Identifies "slow-movers" (e.g., a specific brand of flour that hasn't sold in 10 days) and "stock-outs" (e.g., milk running low before the weekend).
+    - **Logic:** It doesn't just report numbers; it flags _trends_ (e.g., "Egg sales increase every Friday morning").
+
+#### **2. The Neighborhood Scout (The "Brain")**
+- **Role:** Competitive and contextual awareness.
+- **MCP Integration:** Connects to a **Web Search MCP** or a **Local Distributor Portal**.
+- **Agentic Task:** * **Pricing:** Scans nearby "Big Mart" prices or online delivery apps for the shop’s top 10 selling items.
+    - **Context:** Notices local events (e.g., "A cricket match is happening nearby tomorrow") or weather changes (e.g., "Heatwave starting Tuesday").
+    - **Correlative Reasoning:** It tells the Sentry: "Expect a 30% surge in cold drink sales due to the heatwave; our current stock will last only 4 hours."
+
+#### **3. The Trade Negotiator (The "Hands")**
+- **Role:** Executing the "Recovery Plan."
+- **MCP Integration:** Connects to **Gmail/WhatsApp Business API** and the shop's **Accounting/ERP** (like Tally or a simple Google Sheet).
+- **Agentic Task:** * **For Slow-Movers:** Automatically drafts a "Buy 1 Get 1" or "15% Flash Sale" promotional SMS for the shop's loyalty customers to clear stock before it expires.
+    - **For Re-stocking:** Drafts a WhatsApp message or email to the local distributor: "Need 5 crates of X by tomorrow morning. Please confirm the best rate."
+    - **For Pharmacies:** Drafts a "Refill Reminder" for chronic patients whose medication is about to run out.
+
+### **Impact**
+1. **Standardized Interoperability (The MCP Play):** You can build a **"Local Shop MCP Server"** that turns a simple CSV or SQLite database (which most small shops use) into a sophisticated AI-ready tool. This solves the "Data Fragmentation" problem for the most fragmented sector in the economy.
+2. **Commercial & Social Impact:** It helps small businesses survive against big-box retailers by giving them "Enterprise-level" intelligence.    
+3. **Agentic Reasoning:** The "Scout" tells the "Sentry" why sales are down, and the "Negotiator" fixes it. This shows the **Planning & Reasoning** loop required in the problem statement.
+
+### **Technical Implementation (The "Hack" Stack)**
+- **Frontend:** Basic UI (IF we have time, Not priority)
+- **Backend:** Python using the **Google Agent Development Kit (ADK)**.
+- **Data Processing:** Use **Polars** to analyze the shop's transaction history (even 1-2 years of daily sales can be processed in milliseconds).
+- **MCP Servers:**
+    - `pos-mcp-server`: Queries the local inventory/sales DB.
+    - `distributor-mcp-server`: A mock or real API connecting to a local wholesaler's catalog.
+    - `communication-mcp-server`: Uses Gemini to draft context-aware messages for customers/suppliers.
+
+### **The Demo Scenario**
+- **Input:** "It's going to rain heavily this weekend."
+- **Agent Action:** The Scout sees the weather $\rightarrow$ The Sentry checks umbrella and tea stock $\rightarrow$ The Negotiator drafts a WhatsApp message to the supplier for more stock and a promotional text for customers: "Stay dry! Get 10% off umbrellas at [Shop Name] today.
+
+### **Architecture Diagram**
+This framework follows a **Hub-and-Spoke** agentic model where a Primary Orchestrator delegates tasks to specialized sub-agents that communicate via MCP.
+![Architecture-Diagram.png](Architecture-Diagram.png)
+
+### **The Build Checklist**
+#### **1. API Keys & Cloud Services**
+- **Google Cloud Project:** Enable **Vertex AI API** and **Secret Manager**.
+- **Gemini API Key:** Accessed via Vertex AI for enterprise-grade throughput.
+- **Google Workspace API:** (OAuth 2.0) for Gmail and Google Sheets integration.
+- **Serper.dev or Google Custom Search API:** For the "Scout" agent to monitor local competitor prices and weather.
+- **Twilio API:** For WhatsApp notifications to distributors and customers.
+- **OpenWeatherMap API:** To trigger the "Heatwave" or "Rain" logic for the Scout agent.
+- **Google Maps "Grounding" API:** In 2026, the ADK supports direct grounding with Google Maps. This allows your agent to know if a competitor nearby has closed, if there is a local festival (foot traffic spike), or if a major road is blocked (delivery delay).
+- **Gemma 4 (On-Device/Edge):** For small shops with poor internet, you can use the **Gemma 4** model for local "private" reasoning before sending data to the cloud. This shows you're thinking about the "edge" case.
+- **OpenWeather "Agro" API:** If your shop is in a rural area, this provides soil and crop health data which predicts "Harvest Surpluses", perfect for a grocery store to buy bulk produce at a discount.
+
+#### **2. Python Libraries & Packages**
+Use `uv` for package management (recommended for 2026 ADK projects):
+- `google-adk`: The core framework for agent orchestration.
+- `fastmcp`: To turn your Python functions (SQL queries, price scrapers) into standardized MCP tools.
+- `polars`: For high-speed transaction log analysis (essential for small shops with limited hardware).
+- `pydantic`: For strict data validation between agents.
+- `sqlalchemy` / `sqlite3`: To interface with local pharmacy or mart databases.
+
+#### **3. Data Sources (For the "Demo" Value)**
+- **Kaggle / Open Datasets:** Download a "Pharmacy Inventory" or "Grocery Sales" dataset to simulate real POS data.
+- **Fictional "Distributor Portal":** Create a JSON file acting as a local wholesaler's catalog to demonstrate MCP tool calling.
+
+#### **4. The Plugins & Features**
+Judges look for "Production Readiness." Use these specific ADK 1.0 features:
+- **OpenTelemetry (OTel) + Google Cloud Trace:** Integrate OTel to visualize the "Chain of Thought." You can show a graph of exactly how the Sentry talked to the Scout.
+- **ADK "Retry and Reflect" Plugin:** This is a 2026 feature. If an MCP tool fails (e.g., the database is locked), the agent "reflects" on the error and tries a different query automatically.
+- **Human-in-the-Loop (HITL) Guardrails:** Flag the "Trade Negotiator" tool with `RequireConfirmation`. This ensures the AI doesn't accidentally spend $5,000 on inventory without the shop owner typing "Yes" in the terminal.
+#### **5. "Standardized Interop" Tools**
+- **A2A (Agent-to-Agent) Protocol:** If another team at the hackathon builds a "Wholesale Agent," your "ShopKeep Agent" should be able to "negotiate" with it using the A2A protocol. Mentioning this shows you're ahead of the curve.
+- **YAML Configuration:** Instead of hard-coding your agent personas, define them in `agent_config.yaml`. This is the 2026 standard for ADK, making your code "portable."**
