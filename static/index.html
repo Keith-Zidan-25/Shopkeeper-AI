@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopKeep AI — Autonomous Digital Manager for Small Retail. Monitor inventory, get market intelligence, and manage your shop with AI-powered agents." />
+  <title>ShopKeep AI — Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ── Header ──────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="header-logo">🏪</div>
+        <div>
+          <div class="header-title">ShopKeep AI</div>
+          <div class="header-subtitle">Autonomous Digital Manager</div>
+        </div>
+      </div>
+      <div class="health-badge" id="health-badge">
+        <span class="health-dot"></span>
+        <span id="health-label">Checking…</span>
+      </div>
+    </header>
+
+    <!-- ── Query Input ─────────────────────────────────────────────────── -->
+    <section class="query-section">
+      <div class="query-box">
+        <div class="query-input-wrapper">
+          <input
+            type="text"
+            id="query-input"
+            class="query-input"
+            placeholder="Ask your shop assistant… e.g. &quot;What items are out of stock?&quot;"
+            autocomplete="off"
+          />
+          <button id="send-btn" class="query-send-btn" title="Send query">➤</button>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="quick-btn quick-btn--sentry" onclick="runSentry()">🔍 Inventory Check</button>
+        <button class="quick-btn quick-btn--scout" onclick="runScout()">🌍 Market Intel</button>
+        <button class="quick-btn" onclick="fillQuery('What should I do today?')">📋 Daily Briefing</button>
+        <button class="quick-btn" onclick="fillQuery('Any patients due for refill?')">💊 Refill Check</button>
+      </div>
+    </section>
+
+    <!-- ── Results Area ────────────────────────────────────────────────── -->
+    <div id="results-area" class="results-container">
+      <div class="empty-state">
+        <div class="empty-icon">🏪</div>
+        <div class="empty-title">Welcome to ShopKeep AI</div>
+        <p class="empty-desc">
+          Ask a question about your shop or use the quick actions above
+          to check inventory, market conditions, or get a daily briefing.
+        </p>
+        <div class="suggestions">
+          <button class="suggestion-chip" onclick="fillQuery('What items are out of stock?')">What's out of stock?</button>
+          <button class="suggestion-chip" onclick="fillQuery('What should I do today?')">What should I do today?</button>
+          <button class="suggestion-chip" onclick="fillQuery('It is going to rain this weekend')">Rain this weekend</button>
+          <button class="suggestion-chip" onclick="fillQuery('What is selling well?')">What's selling well?</button>
+          <button class="suggestion-chip" onclick="fillQuery('Any patients due for a refill?')">Patient refills</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

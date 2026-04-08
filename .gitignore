@@ -1,0 +1,21 @@
+# env & temp database
+.env*
+service-account.json
+*.db
+/data
+
+# cache files
+__pycache__
+.adk
+
+# log files
+/logs
+*.log
+
+# virtual environment & package files
+.venv
+venv*
+*.venv
+
+# temp-files
+test_bq.py
